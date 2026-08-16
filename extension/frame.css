@@ -1,0 +1,155 @@
+#dp-root {
+  all: initial;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+#dp-root * {
+  box-sizing: border-box;
+}
+
+#dp-chrome {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2147483645;
+}
+
+#dp-chrome .dp-island {
+  display: none;
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 118px;
+  height: 34px;
+  margin-left: -59px;
+  background: #0a0a0a;
+  border-radius: 20px;
+}
+
+#dp-chrome[data-style="dynamic-island"] .dp-island {
+  display: block;
+}
+
+#dp-chrome .dp-notch {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 160px;
+  height: 30px;
+  margin-left: -80px;
+  background: #0a0a0a;
+  border-radius: 0 0 18px 18px;
+}
+
+#dp-chrome[data-style="notch"] .dp-notch {
+  display: block;
+}
+
+#dp-chrome .dp-hole {
+  display: none;
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  background: #0a0a0a;
+  border-radius: 50%;
+}
+
+#dp-chrome[data-style="punch-hole"] .dp-hole {
+  display: block;
+}
+
+#dp-chrome .dp-home {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 126px;
+  height: 5px;
+  margin-left: -63px;
+  background: rgba(0, 0, 0, 0.28);
+  border-radius: 4px;
+}
+
+#dp-chrome[data-style="dynamic-island"] .dp-home,
+#dp-chrome[data-style="notch"] .dp-home,
+#dp-chrome[data-style="punch-hole"] .dp-home {
+  display: block;
+}
+
+#dp-rail {
+  pointer-events: auto;
+  position: fixed;
+  top: 48px;
+  right: 8px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+#dp-rail button {
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #3c4043;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  font-size: 13px;
+}
+
+#dp-rail button:hover {
+  background: #fff;
+}
+
+#dp-rail .badge-wrap {
+  position: relative;
+}
+
+#dp-menu {
+  position: absolute;
+  right: 44px;
+  top: 0;
+  width: 210px;
+  max-height: min(380px, 60vh);
+  overflow: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+  padding: 6px;
+  display: none;
+}
+
+#dp-menu.open {
+  display: block;
+}
+
+#dp-menu button {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: none;
+  display: flex;
+  text-align: left;
+  padding: 8px;
+  font-size: 12px;
+  color: #202124;
+  background: transparent;
+}
+
+#dp-menu button:hover,
+#dp-menu button.active {
+  background: #f1f3f4;
+}
+
+#dp-menu .meta {
+  display: block;
+  color: #80868b;
+  font-size: 10px;
+}

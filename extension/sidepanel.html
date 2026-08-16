@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Device Preview</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Device Preview</h1>
+        <p id="page-url" class="muted">Reading current page…</p>
+      </div>
+    </header>
+
+    <section class="banner" id="status-banner">
+      Pick a device to resize <strong>this Chrome tab</strong> — works on X, Google, and other sites that block iframes.
+    </section>
+
+    <section class="devices" aria-label="Devices">
+      <p class="section-label">Select device</p>
+      <div id="device-list" class="device-list"></div>
+    </section>
+
+    <section class="meta">
+      <span id="device-name">iPhone 15</span>
+      <span id="device-size" class="mono">393 × 852</span>
+      <span id="orient-label">Portrait</span>
+    </section>
+
+    <section class="actions">
+      <button type="button" id="btn-apply" class="primary">Apply to this tab</button>
+      <button type="button" id="btn-stop" class="secondary danger" disabled>Stop</button>
+    </section>
+
+    <section class="hint">
+      <p>
+        The website stays in the normal Chrome tab. We only change the viewport
+        size (same idea as Chrome DevTools device mode).
+      </p>
+      <p class="muted">
+        Chrome may show a bar: “Device Preview started debugging this browser.”
+        That is required for real device sizing.
+      </p>
+      <p id="error" class="error hidden" role="alert"></p>
+    </section>
+
+    <main class="preview-card" id="preview-card">
+      <div class="phone-mini" id="phone-mini" aria-hidden="true"></div>
+      <p class="muted center" id="preview-caption">Device frame preview (tab is the real preview)</p>
+    </main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

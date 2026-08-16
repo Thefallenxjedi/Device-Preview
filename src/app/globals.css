@@ -1,0 +1,463 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f7f8;
+  --foreground: #18181b;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+/* Phone chassis — thin metallic rim + black screen border (reference look) */
+.dp-phone {
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--dp-metal, 5px);
+  background:
+    linear-gradient(
+      160deg,
+      color-mix(in srgb, var(--dp-frame-color, #3b3148) 58%, #ffffff) 0%,
+      color-mix(in srgb, var(--dp-frame-color, #3b3148) 88%, #ffffff) 18%,
+      var(--dp-frame-color, #3b3148) 42%,
+      color-mix(in srgb, var(--dp-frame-color, #3b3148) 82%, #000000) 72%,
+      color-mix(in srgb, var(--dp-frame-color, #3b3148) 68%, #000000) 100%
+    );
+  box-shadow:
+    0 0 0 0.5px color-mix(in srgb, var(--dp-frame-color, #3b3148) 40%, #000),
+    inset 0 0.75px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -0.75px 0 rgba(0, 0, 0, 0.35),
+    inset 0.6px 0 0 rgba(255, 255, 255, 0.18),
+    inset -0.6px 0 0 rgba(0, 0, 0, 0.22),
+    0 22px 48px rgba(0, 0, 0, 0.22),
+    0 6px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Black inner border between metal and display */
+.dp-screen-well {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: var(--dp-screen-border, 2.5px);
+  background: #050505;
+  border-radius: calc(var(--dp-corner) + var(--dp-screen-border, 2.5px));
+  box-shadow:
+    inset 0 0 0 0.5px rgba(255, 255, 255, 0.04),
+    0 0 0 0.5px rgba(0, 0, 0, 0.5);
+}
+
+.dp-screen {
+  position: relative;
+  width: var(--dp-screen-w);
+  height: var(--dp-screen-h);
+  max-width: 100%;
+  max-height: 100%;
+  overflow: hidden;
+  background: #000;
+  border-radius: var(--dp-corner);
+}
+
+.dp-phone-naked {
+  padding: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.dp-phone-naked .dp-screen,
+.dp-screen-naked {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+}
+
+/* Reserved OS chrome — website sits below / above, never under status */
+.dp-screen-reserved {
+  display: flex;
+  flex-direction: column;
+}
+
+.dp-screen-reserved .dp-screen-content {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  inset: auto;
+  z-index: 1;
+  overflow: hidden;
+  background: #fff;
+}
+
+.dp-screen-clean .dp-screen-content {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: #fff;
+}
+
+.dp-screen-content iframe {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  border: 0;
+  background: #fff;
+}
+
+.dp-status-band {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  z-index: 2;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Status + island sit over the page only in clean mode (hardware cutout) */
+.dp-status-overlay {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  overflow: visible;
+}
+
+.dp-home-band {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: #fff;
+  z-index: 2;
+}
+
+.dp-home-band .dp-home-indicator {
+  margin-top: 0;
+}
+
+.dp-cutout {
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  z-index: 22;
+  transform: translateX(-50%);
+  background: #050505;
+}
+
+.dp-cutout.island {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.dp-island-camera {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 35%, #6b7fc7 0, transparent 40%),
+    radial-gradient(circle at 70% 70%, #3d2a5c 0, #1a3a40 35%, #0a0a0a 70%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.dp-home-indicator {
+  pointer-events: none;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.92);
+  margin-top: 8px;
+}
+
+.dp-home-landscape {
+  pointer-events: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dp-btn {
+  pointer-events: none;
+  position: absolute;
+  z-index: 3;
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--dp-frame-color, #3b3148) 48%, #fff) 0%,
+      color-mix(in srgb, var(--dp-frame-color, #3b3148) 92%, #fff) 35%,
+      color-mix(in srgb, var(--dp-frame-color, #3b3148) 75%, #000) 100%
+    );
+  border-radius: 2px;
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -0.5px 0 rgba(0, 0, 0, 0.35),
+    0 0 0 0.4px rgba(0, 0, 0, 0.35);
+}
+
+.dp-btn-silent,
+.dp-btn-vol-up,
+.dp-btn-vol-down {
+  left: -2.5px;
+  border-radius: 1.5px 0.5px 0.5px 1.5px;
+}
+
+.dp-btn-power {
+  right: -2.5px;
+  border-radius: 0.5px 1.5px 1.5px 0.5px;
+}
+
+.dp-statusbar {
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: -apple-system, system-ui, "SF Pro Text", "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.2px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dp-statusbar.theme-dark {
+  color: #111;
+}
+
+.dp-statusbar.theme-light {
+  color: #fff;
+  text-shadow: 0 0.5px 1px rgba(0, 0, 0, 0.35);
+}
+
+.dp-statusbar .dp-time {
+  min-width: 54px;
+  line-height: 1;
+}
+
+.dp-status-icons {
+  display: flex;
+  align-items: center;
+  height: 14px;
+}
+
+.dp-signal {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 11px;
+  width: 18px;
+}
+
+.dp-signal-bar {
+  display: block;
+  width: 3px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.dp-wifi {
+  display: block;
+  flex-shrink: 0;
+}
+
+.dp-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 12px;
+}
+
+.dp-battery-pct {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.3px;
+}
+
+.dp-battery-body {
+  position: relative;
+  width: 25px;
+  height: 12px;
+  border: 1.5px solid currentColor;
+  border-radius: 3.5px;
+  box-sizing: border-box;
+}
+
+.dp-battery-fill {
+  position: absolute;
+  top: 1.5px;
+  left: 1.5px;
+  bottom: 1.5px;
+  border-radius: 1.5px;
+  background: currentColor;
+}
+
+.dp-battery-cap {
+  position: absolute;
+  right: -3.5px;
+  top: 3px;
+  width: 2px;
+  height: 4px;
+  border-radius: 0 1px 1px 0;
+  background: currentColor;
+  opacity: 0.9;
+}
+
+/* Safari bottom browser chrome — in-flow when OS Display includes browser */
+.dp-safari {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  flex-shrink: 0;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 6px 10px 0;
+  padding-bottom: max(6px, calc(var(--dp-bottom-inset, 34px) - 18px));
+  background: #f6f6f8;
+  pointer-events: none;
+}
+
+.dp-safari.dp-safari-flow {
+  position: relative;
+}
+
+.dp-safari-omnibox {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.8) inset,
+    0 0.5px 2px rgba(0, 0, 0, 0.08),
+    0 6px 16px rgba(0, 0, 0, 0.06);
+  color: #1c1c1e;
+}
+
+.dp-safari-aa {
+  flex-shrink: 0;
+  font-family: -apple-system, system-ui, "SF Pro Text", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: #007aff;
+  line-height: 1;
+  width: 28px;
+}
+
+.dp-safari-url {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  color: #1c1c1e;
+}
+
+.dp-safari-lock {
+  flex-shrink: 0;
+  color: #8e8e93;
+}
+
+.dp-safari-host {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: -apple-system, system-ui, "SF Pro Text", sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: -0.2px;
+  line-height: 1;
+}
+
+.dp-safari-host.muted {
+  color: #8e8e93;
+  font-size: 14px;
+}
+
+.dp-safari-reload {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #8e8e93;
+  cursor: pointer;
+}
+
+.dp-safari-reload:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dp-safari-reload:not(:disabled):hover {
+  color: #1c1c1e;
+}
+
+.dp-safari-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 6px 18px 2px;
+  color: #007aff;
+}
+
+.dp-safari-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+}
